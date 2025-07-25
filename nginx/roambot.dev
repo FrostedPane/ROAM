@@ -1,0 +1,25 @@
+server {
+    listen 443 ssl;
+    server_name roambot.dev;
+
+    ssl_certificate /home/ubuntu/website/ssl/roambot/domain.cert.pem;
+    ssl_certificate_key /home/ubuntu/website/ssl/roambot/private.key.pem;
+
+    # Optional if you have a CA bundle (omit if not needed)
+    # ssl_trusted_certificate /etc/ssl/yourdomain/ca_bundle.crt;
+
+    ssl_protocols TLSv1.2 TLSv1.3;
+    ssl_ciphers HIGH:!aNULL:!MD5;
+
+    location / {
+        proxy_pass http://127.0.0.1:5000;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+    }
+}
+
+server {
+    listen 80;
+    server_name roambot.dev;
+    return 301 https://$host$request_uri;
+}
